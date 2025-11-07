@@ -1,0 +1,12 @@
+# But not the packs folder
+
+packs/
+packs/**
+
+control-plane/wso2am-acp-4.6.0-rc.tgz
+
+control-plane/wso2am-acp
+control-plane/wso2am-acp/**
+
+# Don't ignore .gitignore itself
+!.gitignore

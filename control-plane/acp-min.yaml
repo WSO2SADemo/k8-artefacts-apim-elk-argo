@@ -1,0 +1,37 @@
+wso2:
+  deployment:
+    image:
+      registry: docker.io
+      repository: minurakariyawasam/wso2am-acp-custom
+      digest: "sha256:73858c6869c8bab380153342bfd73bb5a62bc6f7b15b7e8e0f9e424b3f110cfb"
+    imagePullPolicy: Always
+  apim:
+    configurations:
+      userStore:
+        type: "database_unique_id"
+      adminUsername: "admin"
+      adminPassword: "admin"
+      security:
+        keystores:
+          tls:
+            password: "wso2carbon"
+            keyPassword: "wso2carbon"
+        truststore:
+          password: "wso2carbon"
+      databases:
+        type: "mysql"
+        jdbc:
+          driver: "com.mysql.cj.jdbc.Driver"
+        apim_db:
+          url: "jdbc:mysql://mbcp-mysql-server.mysql.database.azure.com:3306/apim_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          username: "apimadmin@mbcp-mysql-server"
+          password: "ApimAdminP@ss!"
+        shared_db:
+          url: "jdbc:mysql://mbcp-mysql-server.mysql.database.azure.com:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          username: "sharedadmin@mbcp-mysql-server"
+          password: "SharedAdminP@ss!"
+
+kubernetes:
+  ingress:
+    controlPlane:
+      hostname: "mbcp.am.wso2.com"
