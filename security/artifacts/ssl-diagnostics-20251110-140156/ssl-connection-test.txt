@@ -1,0 +1,167 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = LK, ST = Western, L = Colombo, O = WSO2, OU = WSO2, CN = mbcp.am.wso2.com
+   i:C = LK, ST = Western, L = Colombo, O = WSO2, OU = WSO2, CN = mbcp.am.wso2.com
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Nov 10 07:11:07 2025 GMT; NotAfter: Nov 10 07:11:07 2026 GMT
+-----BEGIN CERTIFICATE-----
+MIIEyjCCA7KgAwIBAgIJAN2nrRzUDDGfMA0GCSqGSIb3DQEBCwUAMGoxCzAJBgNV
+BAYTAkxLMRAwDgYDVQQIEwdXZXN0ZXJuMRAwDgYDVQQHEwdDb2xvbWJvMQ0wCwYD
+VQQKEwRXU08yMQ0wCwYDVQQLEwRXU08yMRkwFwYDVQQDExBtYmNwLmFtLndzbzIu
+Y29tMB4XDTI1MTExMDA3MTEwN1oXDTI2MTExMDA3MTEwN1owajELMAkGA1UEBhMC
+TEsxEDAOBgNVBAgTB1dlc3Rlcm4xEDAOBgNVBAcTB0NvbG9tYm8xDTALBgNVBAoT
+BFdTTzIxDTALBgNVBAsTBFdTTzIxGTAXBgNVBAMTEG1iY3AuYW0ud3NvMi5jb20w
+ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCmNIKiQBbzE9Gl6/pGzeR7
+DuB6UlZCMFceDp3m2EmU2NYNdr1/Fi1vpJ0mFFOp8f/d0Xl1AINSA9C42NH7qb+m
+Nm10sy9WKYeJPjvq/BcaIV4NzSc7kGMogkz3PPXDRND6vjgEHDbCPi7+v063wkew
+Q6i9lK0bP5SSS57MwnlDvzKoCIWRk3Of10LH+yQeqoU7YVMIPIDUACZW5cq9JZzb
+GZWY3pK3krFckwC35zCYkeCMLZvrtXhJ+72kbj2Camhn0bXAQdLFVHu5XvDzlGqp
+5NA8a7amS2sXTVGbh7862bwHcp511vkW36DaZuFReu1fnlDZqaVjopk81mbmpFTv
+AgMBAAGjggFxMIIBbTAdBgNVHQ4EFgQUnk6tP92/NkO9SRdTW/Ppazk2qy8wggFK
+BgNVHREEggFBMIIBPYIQbWJjcC5hbS53c28yLmNvbYIQbWJjcC5ndy53c28yLmNv
+bYIJbG9jYWxob3N0gjBhY3Atd3NvMmFtLWFjcC1zZXJ2aWNlLmFwaW0tY3Auc3Zj
+LmNsdXN0ZXIubG9jYWyCMmFjcC13c28yYW0tYWNwLTEtc2VydmljZS5hcGltLWNw
+LnN2Yy5jbHVzdGVyLmxvY2FsgjJhY3Atd3NvMmFtLWFjcC0yLXNlcnZpY2UuYXBp
+bS1jcC5zdmMuY2x1c3Rlci5sb2NhbII4Z3ctd3NvMmFtLXVuaXZlcnNhbC1ndy1z
+ZXJ2aWNlLmFwaW0tZ3cuc3ZjLmNsdXN0ZXIubG9jYWyCGyouYXBpbS1jcC5zdmMu
+Y2x1c3Rlci5sb2NhbIIbKi5hcGltLWd3LnN2Yy5jbHVzdGVyLmxvY2FsMA0GCSqG
+SIb3DQEBCwUAA4IBAQCUuGAn0VNrvpKSVWtSBCGHeI3h0gSuIqaaRwb4LruCxWoR
+g+eWBDD2wVzMPYxh1Pn0sJpcuoOepHSJVHab0HFcE3rWGfGoIqwCwKNi7bQnG3Cy
++Wrjuw2+jaD+d2DVAWj6B0phymIlDbusnSpf+rX1boWBuLHZfwNPLJcOuZxOyA3h
+7xzngWFIkLvC5gUXrpoGIzIDFTvlsPh4N6n5Hdtl3CjwaV6NCB1P/VkVHgUAPV3O
+7Ck3t00azT3n17nsJJBXad2dTf5rb1ygsjym3l+TmBww019VJ7WkPqz7g/KZSy2X
+1qsPEoISOc0akMWS74eO1B+zvvwNXfXci0fIUjyb
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C = LK, ST = Western, L = Colombo, O = WSO2, OU = WSO2, CN = mbcp.am.wso2.com
+issuer=C = LK, ST = Western, L = Colombo, O = WSO2, OU = WSO2, CN = mbcp.am.wso2.com
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 3237 bytes and written 443 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: EE8A02C5BAF06BAD4130E56F748011967C03B0542EEECF877FCB206034BB7F9F
+    Session-ID-ctx: 
+    Master-Key: 645A9265CE553B163347EC9848EB7C3494986E0B7564433B1A744D0965F6EF21B382737FE588A3A227884D6194DA1A37
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 86400 (seconds)
+    TLS session ticket:
+    0000 - 5f 15 c8 14 6f 46 7c 12-9e b4 91 9a b1 a3 c1 6c   _...oF|........l
+    0010 - ce a3 15 56 b0 12 fe ea-6d 3f 12 4a 01 ae 29 f1   ...V....m?.J..).
+    0020 - 9c 82 c1 3f 7c 66 60 11-cd bb fe 3d 71 73 54 13   ...?|f`....=qsT.
+    0030 - 88 27 14 e7 a5 69 25 d4-59 c3 dd 43 c8 5c e5 89   .'...i%.Y..C.\..
+    0040 - f4 31 73 2a df fd 74 d5-c1 da 3e ad c9 67 bc 33   .1s*..t...>..g.3
+    0050 - 6b f1 6b 63 70 59 76 32-8d ad f0 48 3e 38 1b 3e   k.kcpYv2...H>8.>
+    0060 - 22 bf e3 03 bf b2 cb 3b-1a 09 6d f0 5c 65 fd e2   "......;..m.\e..
+    0070 - 2c f1 f1 65 25 e4 18 19-12 20 51 97 18 3e 8a ee   ,..e%.... Q..>..
+    0080 - a1 8f dc e9 17 1f d1 eb-dc f7 ab 48 84 44 39 e5   ...........H.D9.
+    0090 - 28 32 b1 38 82 c2 bc ab-57 a2 8c ef 9e b2 04 89   (2.8....W.......
+    00a0 - 6d 75 93 bf a3 cc 04 a2-91 9a b9 5b 01 ac e1 84   mu.........[....
+    00b0 - 05 f5 ef ac ed 9e 10 9b-53 a2 af 85 68 98 15 9a   ........S...h...
+    00c0 - 09 2e 81 49 75 b3 18 3f-2f c1 c0 85 8c 17 2d d7   ...Iu..?/.....-.
+    00d0 - 46 4e 3e 78 5f 3b 1d 61-8f 1d 0a 64 1d 76 66 d3   FN>x_;.a...d.vf.
+    00e0 - 64 24 d0 f7 40 6c dd 30-4b 8a ea 73 fa d6 bc dc   d$..@l.0K..s....
+    00f0 - e3 90 c9 78 29 4f 64 5e-72 27 f3 06 6d c0 2c d8   ...x)Od^r'..m.,.
+    0100 - 21 e5 5e 3d 44 19 76 f2-63 e3 f1 f4 af 00 6d 22   !.^=D.v.c.....m"
+    0110 - 62 e9 68 67 e7 88 08 96-df 7b 9b 73 9b 2b a2 84   b.hg.....{.s.+..
+    0120 - f1 0f db fe 51 b8 47 85-64 0f 18 c7 bc f6 6d 11   ....Q.G.d.....m.
+    0130 - 6a 11 de 32 5f 58 31 00-6e e0 e1 2d 9c 10 c4 52   j..2_X1.n..-...R
+    0140 - 0e 25 3d 35 01 ef 9c bf-c5 03 f2 db 2c 78 58 5a   .%=5........,xXZ
+    0150 - 13 78 e4 44 3c 93 15 db-40 98 82 2e 41 f1 89 ee   .x.D<...@...A...
+    0160 - 8f 58 ff b3 c8 60 24 a8-07 f1 d4 94 70 55 9e e6   .X...`$.....pU..
+    0170 - fa ff 90 98 12 2e b4 e7-64 be 67 d5 cd 4f 88 0b   ........d.g..O..
+    0180 - ba 7f 3d 5d aa 73 de e2-75 e5 52 92 bc 32 98 65   ..=].s..u.R..2.e
+    0190 - 9e 44 af b1 7a 2c 51 f1-a2 95 ed fd 31 38 2d bc   .D..z,Q.....18-.
+    01a0 - ba 9b 04 66 1c f5 f1 5b-29 b2 03 56 2e f3 e0 fe   ...f...[)..V....
+    01b0 - bf 3c 0b 47 72 2f 0e 15-6f 2e e8 19 45 ae 6b 39   .<.Gr/..o...E.k9
+    01c0 - 63 50 fa a5 db 0a 2c 64-7d 80 4b fd 2f 35 4c 0d   cP....,d}.K./5L.
+    01d0 - 70 dd 09 6e 9b 7c 94 06-87 57 50 83 f0 25 00 3b   p..n.|...WP..%.;
+    01e0 - 73 5c f7 dc 05 e9 12 c0-12 8f e3 2f cb f3 1b b1   s\........./....
+    01f0 - 34 25 6e c9 63 89 85 7b-60 bc e0 bd 1e 09 0f ef   4%n.c..{`.......
+    0200 - 12 dc 18 b3 3f 26 3a c3-7a 35 5a a7 1f 56 93 32   ....?&:.z5Z..V.2
+    0210 - 7e 2a 1a 28 e8 2b 25 fb-3d c1 76 46 cd 75 67 c5   ~*.(.+%.=.vF.ug.
+    0220 - f9 17 a0 ec 07 73 d9 da-a3 a5 b2 b8 c9 ba 52 4d   .....s........RM
+    0230 - ac 8b a1 ca 18 8d 42 9c-c3 55 0a 34 ce 52 d5 61   ......B..U.4.R.a
+    0240 - 94 e2 29 9d 16 5f 27 9a-fc eb 57 c5 56 50 bc 6d   ..).._'...W.VP.m
+    0250 - fb f0 7f b8 f7 a5 4f 68-eb ba da 50 30 de 6e 1e   ......Oh...P0.n.
+    0260 - 23 4c cb f7 6b c9 99 20-1d 7b 53 a6 a2 a8 77 4a   #L..k.. .{S...wJ
+    0270 - 3c 85 c5 ae da 1f 8b 51-db e6 a5 1b f2 00 44 e3   <......Q......D.
+    0280 - 07 23 a1 97 7c 86 77 94-f6 c4 c3 41 d8 37 32 95   .#..|.w....A.72.
+    0290 - 6a 1e 65 e5 94 0f 76 6d-e3 a5 14 dc ca 32 c2 e2   j.e...vm.....2..
+    02a0 - 30 3b 72 a1 99 87 41 1e-6b a4 71 47 22 21 f3 19   0;r...A.k.qG"!..
+    02b0 - 31 55 1d 51 49 e2 cd a7-c0 8d 33 d0 b4 6b 7d 07   1U.QI.....3..k}.
+    02c0 - a9 0c 20 6c 99 1d 7e 87-3e 00 f8 1e 8e 6a b6 3e   .. l..~.>....j.>
+    02d0 - ce eb 98 92 1f e5 55 8d-ec f3 f4 e8 ae 5c 5e 12   ......U......\^.
+    02e0 - 2d 83 57 37 5f f9 1c 44-48 75 68 30 c9 dc 20 22   -.W7_..DHuh0.. "
+    02f0 - 4f a8 e1 d6 6e ef 6c 5c-e5 ac 35 fa e3 9d 24 3e   O...n.l\..5...$>
+    0300 - 8c 7e c8 76 b7 78 ff 5a-4e 95 3e 54 2f 17 da 42   .~.v.x.ZN.>T/..B
+    0310 - 22 7b 0b ab 6c 31 17 6a-2f 9b e1 a0 0d 86 6a 20   "{..l1.j/.....j 
+    0320 - 8f 2a 82 77 45 04 27 d1-48 23 db b1 11 1c 7f bb   .*.wE.'.H#......
+    0330 - 1a a3 13 85 75 d3 39 79-c4 91 d3 fb e4 f8 b8 d8   ....u.9y........
+    0340 - 68 9f aa 02 c1 4c b2 ef-93 c2 42 5e f3 22 bb 9a   h....L....B^."..
+    0350 - d4 27 1c 24 1d 68 d3 ad-74 e7 ca 3e db ca 01 d6   .'.$.h..t..>....
+    0360 - a8 d2 67 81 36 e9 41 9f-32 29 30 04 9e 5b 81 47   ..g.6.A.2)0..[.G
+    0370 - f8 23 d3 19 a5 f1 55 e5-f9 ef 18 52 cf 43 59 33   .#....U....R.CY3
+    0380 - 19 fb 16 1f 89 a1 08 9c-08 79 c5 47 2e 9c 4d cf   .........y.G..M.
+    0390 - e3 2c f3 b1 0a a4 7d fd-5b 18 b4 a8 db 4b 14 06   .,....}.[....K..
+    03a0 - 4a 03 84 1a b2 35 ec ce-f0 9f 1c c0 19 59 7a 93   J....5.......Yz.
+    03b0 - 85 42 4d 7c 5d b5 a5 79-a2 fb fe bf 76 18 b2 b8   .BM|]..y....v...
+    03c0 - fe 8e 80 96 93 1b 79 e8-78 87 76 ff 42 3d 1e a6   ......y.x.v.B=..
+    03d0 - c3 46 1c a6 14 07 36 ff-28 ae cc a5 0d 99 3b f6   .F....6.(.....;.
+    03e0 - 32 cc d1 fd 0f dd 16 27-23 9c 46 39 7c 29 74 66   2......'#.F9|)tf
+    03f0 - d3 d0 e4 4b 6b 56 bc 6b-e9 aa dc 0d 7e 85 e6 34   ...KkV.k....~..4
+    0400 - 66 fa af 23 81 ab e1 d4-0f ef 36 05 03 58 83 64   f..#......6..X.d
+    0410 - 9a d1 4a 9f b6 8c d6 18-9c 15 90 d8 e5 9b 93 33   ..J............3
+    0420 - bc 7d 29 15 92 8f 30 18-97 6c f6 5a 86 75 c3 21   .})...0..l.Z.u.!
+    0430 - 50 6e 41 91 ad 6f ce 0e-5d 9b b7 36 cb da 1e ab   PnA..o..]..6....
+    0440 - 4e 13 b3 62 94 24 88 10-ea be 66 14 b6 e9 76 09   N..b.$....f...v.
+    0450 - f3 30 c2 f8 35 92 0b 4b-6a 83 77 08 a5 d5 53 b9   .0..5..Kj.w...S.
+    0460 - 66 60 fb a9 3d 89 94 ef-b8 fe 80 ea 54 c0 97 9a   f`..=.......T...
+    0470 - 14 a5 75 6b 08 b1 9a 2c-7d c1 fa 25 ae cc ed e7   ..uk...,}..%....
+    0480 - 53 22 d9 1a 25 8e 78 ce-f6 89 c0 74 96 fe d8 5a   S"..%.x....t...Z
+    0490 - 3e d0 ce 30 ef f3 82 c5-98 1c a3 4a 8a a0 c6 74   >..0.......J...t
+    04a0 - 92 a7 93 1e 73 73 d4 5e-54 b6 22 69 b6 59 c4 80   ....ss.^T."i.Y..
+    04b0 - 4d 69 cc 24 61 92 59 09-9b da 03 ca 53 94 81 58   Mi.$a.Y.....S..X
+    04c0 - e9 c5 92 18 3f f2 2c f4-f2 ce 22 8a a4 68 47 a1   ....?.,..."..hG.
+    04d0 - 4a eb f3 b3 e8 15 af e5-72 7f b3 d7 19 b5 8a 70   J.......r......p
+    04e0 - 1a 7c e9 72 4d f2 bc 00-ad 7a 26 6c c6 c3 00 8a   .|.rM....z&l....
+    04f0 - d8 19 31 58 1d d4 e4 db-64 f0 7f 91 f6 3e db d7   ..1X....d....>..
+    0500 - 82 16 c7 12 b4 cb f7 d0-df 2c 74 3e 17 46 57 2c   .........,t>.FW,
+    0510 - f7 42 57 46 f4 f2 9a a2-8a 67 36 f9 13 e8 21 28   .BWF.....g6...!(
+    0520 - af 39 a4 31 c0 a3 93 81-21 90 ab 68 76 9b 11 3d   .9.1....!..hv..=
+    0530 - 51 cd 2b a3 b9 48 69 8c-96 55 38 3c f7 10 25 dd   Q.+..Hi..U8<..%.
+    0540 - d9 77 d1 be 87 ca 64 65-b7 42 a1 24 eb 82 2c b3   .w....de.B.$..,.
+    0550 - 26 8c 5d 95 e4 28 39 54-bd d9 53 b8 5b 10 24 2f   &.]..(9T..S.[.$/
+    0560 - 71 96 f4 04 bd 24 cf 2f-1d e2 d8 47 f4 a5 08 97   q....$./...G....
+    0570 - 55 7b 83 a6 a0 d5 19 bf-b6 c7 37 9e b0 eb d5 e1   U{........7.....
+    0580 - fb a7 79 dd 3d 2a f2 40-9a ac 28 3c 9a c4 cd ae   ..y.=*.@..(<....
+    0590 - b1 a3 21 16 ec 43 16 a2-be 73 68 35 7c b2 42 98   ..!..C...sh5|.B.
+    05a0 - 60 22 e5 3e 1c 1c 84 2c-00 de 29 b5 68 f9 28 4e   `".>...,..).h.(N
+    05b0 - d6 4c 96 51 9a 66 12 25-a3 b2 44 de 25 72 2c 75   .L.Q.f.%..D.%r,u
+    05c0 - 4b 38 27 02 d2 a5 58 df-ad ba 15 2f df 92 91 31   K8'...X..../...1
+    05d0 - 2e e8 a6 ff b4 9b bd 9a-72 e8 b7 ac 7d 37 72 1e   ........r...}7r.
+    05e0 - 8a 97 d0 d6 2f 3a 5c 84-47 86 dd e9 74 be 0c 49   ..../:\.G...t..I
+    05f0 - a5 7d d7 4d 5b 4c a3 03-e4 03 9e 09 78            .}.M[L......x
+
+    Start Time: 1762763549
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---

@@ -1,0 +1,16 @@
+Alias name: mbcp-combined-keystore
+Creation date: Nov 10, 2025
+Entry type: trustedCertEntry
+
+Owner: CN=mbcp.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK
+Issuer: CN=mbcp.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK
+Serial number: dda7ad1cd40c319f
+Valid from: Mon Nov 10 07:11:07 UTC 2025 until: Tue Nov 10 07:11:07 UTC 2026
+Certificate fingerprints:
+	 SHA1: 92:A6:E4:0C:DA:FE:7D:15:E5:B2:F8:A2:BF:6B:2F:73:AD:95:01:59
+	 SHA256: 44:A5:87:CF:F4:C4:A4:20:5D:26:86:57:4B:53:4C:81:94:44:33:DF:15:B0:9D:2C:AB:CB:AC:FB:8B:37:EE:A3
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 

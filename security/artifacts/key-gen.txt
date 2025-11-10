@@ -1,0 +1,136 @@
+#!/bin/bash
+
+# ========================================
+# TWO KEYSTORES APPROACH (WSO2 Standard)
+# 1. gateway-keystore.jks - Gateway's private key + certificate
+# 2. control-keystore.jks - Control Plane's private key + certificate
+#
+# Each product will have its own client-truststore.jks containing
+# the public certificates of the other component for mutual trust
+# ========================================
+
+# Delete old keystores (if they exist)
+rm -f gateway-keystore.jks control-keystore.jks gateway-cert.crt control-cert.crt
+
+echo "================================================"
+echo "Creating Gateway KeyStore and Certificate"
+echo "================================================"
+
+# Step 1: Generate Gateway KeyStore with private key
+keytool -genkeypair \
+ -alias wso2carbon \
+ -keyalg RSA \
+ -keysize 2048 \
+ -dname "CN=mbcp.gw.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
+ -ext "SAN=DNS:mbcp.am.wso2.com,DNS:mbcp.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
+ -keystore gateway-keystore.jks \
+ -storepass wso2carbon \
+ -keypass wso2carbon \
+ -validity 365
+
+# Step 2: Export Gateway certificate
+keytool -export \
+ -alias wso2carbon \
+ -file gateway-cert.crt \
+ -keystore gateway-keystore.jks \
+ -storepass wso2carbon
+
+echo "✓ Created gateway-keystore.jks"
+echo "✓ Exported gateway-cert.crt"
+echo ""
+
+echo "================================================"
+echo "Creating Control Plane KeyStore and Certificate"
+echo "================================================"
+
+# Step 3: Generate Control Plane KeyStore with private key
+keytool -genkeypair \
+ -alias wso2carbon \
+ -keyalg RSA \
+ -keysize 2048 \
+ -dname "CN=mbcp.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
+ -ext "SAN=DNS:mbcp.am.wso2.com,DNS:mbcp.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
+ -keystore control-keystore.jks \
+ -storepass wso2carbon \
+ -keypass wso2carbon \
+ -validity 365
+
+# Step 4: Export Control Plane certificate
+keytool -export \
+ -alias wso2carbon \
+ -file control-cert.crt \
+ -keystore control-keystore.jks \
+ -storepass wso2carbon
+
+echo "✓ Created control-keystore.jks"
+echo "✓ Exported control-cert.crt"
+echo ""
+
+echo "================================================"
+echo "Creating Client TrustStores (Cross-Trust)"
+echo "================================================"
+
+# Step 5: Create Gateway's client-truststore.jks (trusts Control Plane)
+keytool -importcert \
+ -alias control-plane \
+ -file control-cert.crt \
+ -keystore client-truststore.jks \
+ -storepass wso2carbon \
+ -noprompt
+
+echo "✓ Created gateway-client-truststore.jks (trusts Control Plane)"
+
+# Step 6: Create Control Plane's client-truststore.jks (trusts Gateway AND itself)
+# Control Plane needs to trust BOTH Gateway AND itself for internal communication
+keytool -importcert \
+ -alias gateway \
+ -file ../gw/gateway-cert.crt \
+ -keystore client-truststore.jks \
+ -storepass wso2carbon \
+ -noprompt
+
+keytool -importcert \
+ -alias control-plane \
+ -file control-cert.crt \
+ -keystore client-truststore.jks \
+ -storepass wso2carbon \
+ -noprompt
+
+echo "✓ Created control-client-truststore.jks (trusts Gateway AND Control Plane itself)"
+echo ""
+
+echo "================================================"
+echo "Deploying to Kubernetes"
+echo "================================================"
+
+# Delete old secrets
+kubectl delete secret apim-keystore-secret -n apim-cp --ignore-not-found=true
+kubectl delete secret apim-keystore-secret -n apim-gw --ignore-not-found=true
+
+# Create Gateway secret (keystore + truststore)
+echo "Creating secret in apim-gw namespace..."
+kubectl create secret generic apim-keystore-secret \
+ --from-file=gateway-keystore.jks=gateway-keystore.jks \
+ --from-file=client-truststore.jks=client-truststore.jks \
+ -n apim-gw
+
+# Create Control Plane secret (keystore + truststore)
+echo "Creating secret in apim-cp namespace..."
+kubectl create secret generic apim-keystore-secret \
+ --from-file=control-keystore.jks=control-keystore.jks \
+ --from-file=client-truststore.jks=client-truststore.jks \
+ -n apim-cp
+
+# Restart pods
+echo "Restarting deployments..."
+kubectl rollout restart deployment -n apim-cp
+kubectl rollout restart deployment -n apim-gw
+
+echo ""
+echo "================================================"
+echo "✓ All done! Created:"
+echo "  - gateway-keystore.jks (Gateway's keystore)"
+echo "  - control-keystore.jks (Control Plane's keystore)"
+echo "  - gateway-client-truststore.jks (Gateway trusts CP)"
+echo "  - control-client-truststore.jks (CP trusts Gateway)"
+echo "================================================"

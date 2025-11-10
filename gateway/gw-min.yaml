@@ -14,8 +14,8 @@ wso2:
       security:
         keystores:
           tls:
-            name: "mbcp-combined-keystore.jks"
-            alias: "mbcp-combined-keystore"
+            name: "gateway-keystore.jks"
+            alias: "wso2carbon"
             password: "wso2carbon"
             keyPassword: "wso2carbon"
         truststore:
@@ -37,6 +37,11 @@ wso2:
         urls:
           - "acp-wso2am-acp-1-service.apim-cp.svc.cluster.local"
           - "acp-wso2am-acp-2-service.apim-cp.svc.cluster.local"
+      transport:
+        passthru_https:
+          sender:
+            parameters:
+              hostnameVerifier: "AllowAll"
 
 kubernetes:
   ingress:
