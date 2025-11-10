@@ -1,0 +1,41 @@
+# Delete old keystores (if they exist)
+rm -f mbcp-combined-keystore.jks client-truststore.jks mbcp-combined-cert.crt
+
+keytool -genkeypair \
+ -alias mbcp-combined-keystore \
+ -keyalg RSA \
+ -keysize 2048 \
+ -dname "CN=mbcp.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
+ -ext "SAN=DNS:mbcp.am.wso2.com,DNS:mbcp.gw.wso2.com,DNS:localhost" \
+ -keystore mbcp-combined-keystore.jks \
+ -storepass wso2carbon \
+ -keypass wso2carbon \
+ -validity 365
+
+ keytool -export \
+ -alias mbcp-combined-keystore \
+ -file mbcp-combined-cert.crt \
+ -keystore mbcp-combined-keystore.jks \
+ -storepass wso2carbon
+
+keytool -importcert \
+ -alias mbcp-combined-keystore \
+ -file mbcp-combined-cert.crt \
+ -keystore client-truststore.jks \
+ -storepass wso2carbon \
+ -noprompt
+
+kubectl create secret generic apim-keystore-secret --from-file=mbcp-combined-keystore.jks=mbcp-combined-keystore.jks --from-file=client-truststore.jks=client-truststore.jks -n apim-am
+kubectl create secret generic apim-keystore-secret --from-file=mbcp-combined-keystore.jks=mbcp-combined-keystore.jks --from-file=client-truststore.jks=client-truststore.jks -n apim-gw
+
+# Delete old secrets
+kubectl delete secret apim-keystore-secret -n apim-cp
+kubectl delete secret apim-keystore-secret -n apim-gw
+
+# Create new secrets
+kubectl create secret generic apim-keystore-secret --from-file=mbcp-combined-keystore.jks=mbcp-combined-keystore.jks --from-file=client-truststore.jks=client-truststore.jks -n apim-cp
+kubectl create secret generic apim-keystore-secret --from-file=mbcp-combined-keystore.jks=mbcp-combined-keystore.jks --from-file=client-truststore.jks=client-truststore.jks -n apim-gw
+
+# Restart the pods
+kubectl rollout restart deployment -n apim-cp
+kubectl rollout restart deployment -n apim-gw

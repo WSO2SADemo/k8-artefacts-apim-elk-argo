@@ -3,10 +3,16 @@
 packs/
 packs/**
 
+control-plane/mysql-connector-j-9.5.0.jar
+gateway/mysql-connector-j-9.5.0.jar
+
 control-plane/wso2am-acp-4.6.0-rc.tgz
+gateway/wso2am-gw-4.6.0-rc.tgz
 
 control-plane/wso2am-acp
 control-plane/wso2am-acp/**
+gateway/wso2am-gw
+gateway/wso2am-gw/**
 
 # Don't ignore .gitignore itself
 !.gitignore
