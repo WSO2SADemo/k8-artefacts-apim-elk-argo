@@ -25,16 +25,16 @@ wso2:
         jdbc:
           driver: "com.mysql.cj.jdbc.Driver"
         apim_db:
-          url: "jdbc:mysql://mbcp-mysql-server.mysql.database.azure.com:3306/apim_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
-          username: "apimadmin@mbcp-mysql-server"
-          password: "ApimAdminP@ss!"
+          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.co:3306/apim_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          username: "apimadmin@airbus-ramindus-db"
+          password: "T6pC37Gg"
         shared_db:
-          url: "jdbc:mysql://mbcp-mysql-server.mysql.database.azure.com:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
-          username: "sharedadmin@mbcp-mysql-server"
-          password: "SharedAdminP@ss!"
+          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.co:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          username: "sharedadmin@airbus-ramindus-db"
+          password: "T6pC37Gg"
       gateway:
         environments:
-        - name: "Default"
+        - name: "Default_synapse"
           type: "hybrid"
           gatewayType: "Regular"
           provider: "wso2"
@@ -44,10 +44,21 @@ wso2:
           serviceName: "gw-wso2am-universal-gw-service"
           servicePort: 9443
           wsHostname: "websocket.wso2.com"
-          httpHostname: "mbcp.gw.wso2.com"
+          httpHostname: "airbus.gw.wso2.com"
           websubHostname: "websub.wso2.com"
-
+        # - name: "Default_apk"
+        #   type: "hybrid"
+        #   provider: "wso2"
+        #   gatewayType: "APK"
+        #   displayInApiConsole: true
+        #   description: "This is a hybrid gateway that handles both production and sandbox token traffic."
+        #   showAsTokenEndpointUrl: true
+        #   serviceName: "wso2am-gateway-service"
+        #   servicePort: 9443
+        #   wsHostname: "websocket.wso2.com"
+        #   httpHostname: "default.gw.wso2.com:9095"
+        #   websubHostname: "websub.wso2.com"
 kubernetes:
   ingress:
     controlPlane:
-      hostname: "mbcp.am.wso2.com"
+      hostname: "airbus.am.wso2.com"

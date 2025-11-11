@@ -21,13 +21,13 @@ wso2:
         truststore:
           password: "wso2carbon"
       databases:
-        type: "mysql"
+        type: "h2"
         jdbc:
-          driver: "com.mysql.cj.jdbc.Driver"
+          driver: "org.h2.Driver"
         shared_db:
-          url: "jdbc:mysql://mbcp-mysql-server.mysql.database.azure.com:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
-          username: "sharedadmin@mbcp-mysql-server"
-          password: "SharedAdminP@ss!"
+          url: "jdbc:h2:./repository/database/WSO2SHARED_DB;DB_CLOSE_ON_EXIT=FALSE"
+          username: "wso2carbon"
+          password: "wso2carbon"
       km:
         serviceUrl: "acp-wso2am-acp-service.apim-cp.svc.cluster.local"
         servicePort: 9443
@@ -46,4 +46,4 @@ wso2:
 kubernetes:
   ingress:
     gateway:
-      hostname: "mbcp.gw.wso2.com"
+      hostname: "airbus.gw.wso2.com"

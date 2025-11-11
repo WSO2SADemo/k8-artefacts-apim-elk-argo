@@ -21,8 +21,8 @@ keytool -genkeypair \
  -alias wso2carbon \
  -keyalg RSA \
  -keysize 2048 \
- -dname "CN=mbcp.gw.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
- -ext "SAN=DNS:mbcp.am.wso2.com,DNS:mbcp.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
+ -dname "CN=airbus.gw.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
+ -ext "SAN=DNS:airbus.am.wso2.com,DNS:airbus.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
  -keystore gateway-keystore.jks \
  -storepass wso2carbon \
  -keypass wso2carbon \
@@ -48,8 +48,8 @@ keytool -genkeypair \
  -alias wso2carbon \
  -keyalg RSA \
  -keysize 2048 \
- -dname "CN=mbcp.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
- -ext "SAN=DNS:mbcp.am.wso2.com,DNS:mbcp.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
+ -dname "CN=airbus.am.wso2.com, OU=WSO2, O=WSO2, L=Colombo, ST=Western, C=LK" \
+ -ext "SAN=DNS:airbus.am.wso2.com,DNS:airbus.gw.wso2.com,DNS:localhost,DNS:acp-wso2am-acp-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-1-service.apim-cp.svc.cluster.local,DNS:acp-wso2am-acp-2-service.apim-cp.svc.cluster.local,DNS:gw-wso2am-universal-gw-service.apim-gw.svc.cluster.local,DNS:*.apim-cp.svc.cluster.local,DNS:*.apim-gw.svc.cluster.local" \
  -keystore control-keystore.jks \
  -storepass wso2carbon \
  -keypass wso2carbon \
@@ -66,7 +66,7 @@ echo "✓ Created control-keystore.jks"
 echo "✓ Exported control-cert.crt"
 echo ""
 
-echo | openssl s_client -connect mbcp.am.wso2.com:443 -servername mbcp.am.wso2.com 2>/dev/null | openssl x509 -outform PEM > actual-cp-ingress-cert.crt
+echo | openssl s_client -connect airbus.am.wso2.com:443 -servername airbus.am.wso2.com 2>/dev/null | openssl x509 -outform PEM > actual-cp-ingress-cert.crt
 
 echo "================================================"
 echo " Move each component public cert to each other truststore for mutual trust"
@@ -99,7 +99,7 @@ keytool -importcert \
 
 # Step 7: Move CP ingress contoller public cert to GW clinet-truststore.jks
 keytool -importcert \
-  -alias mbcp-cp-ingress \
+  -alias airbus-cp-ingress \
   -file ../cp/actual-cp-ingress-cert.crt \
   -keystore client-truststore.jks \
   -storepass wso2carbon \
