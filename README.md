@@ -17,51 +17,67 @@ This repository contains the deployment configuration for WSO2 API Manager (APIM
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    Kubernetes Cluster (AKS)                  │
-│                                                              │
-│  ┌────────────────────────────────────────────────────┐    │
-│  │              Ingress Controller (NGINX)             │    │
-│  │           External IP: 4.150.126.28                 │    │
-│  │           Hostname: mbcp.am.wso2.com                │    │
-│  └──────────────────┬─────────────────────────────────┘    │
-│                     │ HTTPS (443)                           │
-│                     ▼                                        │
-│  ┌────────────────────────────────────────────────────┐    │
-│  │         Service: acp-wso2am-acp-service            │    │
-│  │              ClusterIP: 10.0.121.235               │    │
-│  │                  Port: 9443                         │    │
-│  └──────────────────┬─────────────────────────────────┘    │
-│                     │                                        │
-│         ┌───────────┴────────────┐                         │
-│         ▼                        ▼                          │
-│  ┌─────────────┐         ┌─────────────┐                  │
-│  │   Pod 1     │         │   Pod 2     │                  │
-│  │  WSO2 APIM  │         │  WSO2 APIM  │                  │
-│  │  Control    │         │  Control    │                  │
-│  │  Plane      │         │  Plane      │                  │
-│  └──────┬──────┘         └──────┬──────┘                  │
-│         │                       │                           │
-│         └───────────┬───────────┘                          │
-│                     │ JDBC/SSL                              │
-│                     ▼                                        │
-└─────────────────────┼─────────────────────────────────────┘
-                      │
-                      │ SSL/TLS Connection
-                      ▼
-         ┌────────────────────────────┐
-         │   Azure MySQL Database     │
-         │  require_secure_transport  │
-         │         = ON               │
-         │                            │
-         │  - apim_db (API data)      │
-         │  - shared_db (users, etc)  │
-         └────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         Kubernetes Cluster (AKS)                             │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────┐      │
+│  │                    Ingress Controller (NGINX)                     │      │
+│  │         Control Plane: mbcp.am.wso2.com (4.150.126.28)           │      │
+│  │         Gateway: mbcp.gw.wso2.com (4.150.126.28)                 │      │
+│  └─────────────┬─────────────────────────────────┬──────────────────┘      │
+│                │ HTTPS (443)                      │ HTTPS (443)             │
+│                ▼                                  ▼                          │
+│  ┌──────────────────────────────┐   ┌────────────────────────────────┐    │
+│  │  acp-wso2am-acp-service      │   │  gw-wso2am-gateway-service     │    │
+│  │  ClusterIP: 10.0.121.235     │   │  ClusterIP: 10.0.x.x           │    │
+│  │  Port: 9443                   │   │  Ports: 9443, 8243             │    │
+│  └──────────┬───────────────────┘   └─────────┬──────────────────────┘    │
+│             │                                  │                             │
+│  ┌──────────┴─────────┐             ┌─────────┴────────┐                  │
+│  │  Control Plane     │             │  Gateway Pods    │                  │
+│  │  (apim-cp ns)      │             │  (apim-gw ns)    │                  │
+│  │                    │◄────────────┤                  │                  │
+│  │  ┌──────┐ ┌──────┐│  Key Mgmt   │  ┌──────────┐   │                  │
+│  │  │Pod 1 │ │Pod 2 ││  Throttling │  │ Gateway  │   │                  │
+│  │  │      │ │      ││  (9443)     │  │  Pod     │   │                  │
+│  │  │APIM  │ │APIM  ││             │  │  APIM    │   │                  │
+│  │  │  CP  │ │  CP  ││             │  │  GW      │   │                  │
+│  │  └───┬──┘ └───┬──┘│             │  └────┬─────┘   │                  │
+│  │      │        │    │             │       │          │                  │
+│  │      └────┬───┘    │             │       │          │                  │
+│  └───────────┼────────┘             └───────┼──────────┘                  │
+│              │                               │                              │
+│              │ JDBC/SSL                      │ JDBC/SSL                    │
+│              ▼                               ▼                              │
+└──────────────┼───────────────────────────────┼──────────────────────────────┘
+               │                               │
+               │       SSL/TLS Connection      │
+               └───────────────┬───────────────┘
+                               ▼
+                  ┌────────────────────────────┐
+                  │   Azure MySQL Database     │
+                  │  require_secure_transport  │
+                  │         = ON               │
+                  │                            │
+                  │  - apim_db (API data)      │
+                  │  - shared_db (users, etc)  │
+                  └────────────────────────────┘
 ```
+
+### Component Flow
+
+1. **API Management**: Clients access APIs via Gateway at `mbcp.gw.wso2.com`
+2. **Gateway → Control Plane**: Gateway communicates with Control Plane for:
+   - Key validation and authentication (km.serviceUrl)
+   - Rate limiting and throttling (throttling.serviceUrl)
+3. **API Creation**: Developers create/publish APIs via Control Plane at `mbcp.am.wso2.com`
+4. **Shared Database**: Both Control Plane and Gateway use shared_db for user management
 
 ## Components
 
 ### Kubernetes Resources
+
+#### Control Plane Resources (`apim-cp` namespace)
 
 | Component | Type | Description |
 |-----------|------|-------------|
@@ -70,6 +86,15 @@ This repository contains the deployment configuration for WSO2 API Manager (APIM
 | **Deployment** | `acp-wso2am-acp-deployment-2` | Secondary deployment with 1 replica |
 | **Service** | `acp-wso2am-acp-service` | ClusterIP service exposing port 9443 |
 | **Ingress** | `acp-wso2am-acp-ingress` | NGINX ingress for external access |
+
+#### Gateway Resources (`apim-gw` namespace)
+
+| Component | Type | Description |
+|-----------|------|-------------|
+| **Namespace** | `apim-gw` | Isolated environment for APIM Gateway |
+| **Deployment** | `gw-wso2am-gateway-deployment` | Gateway deployment |
+| **Service** | `gw-wso2am-gateway-service` | ClusterIP service exposing ports 9443, 8243 |
+| **Ingress** | `gw-wso2am-gateway-ingress` | NGINX ingress for API traffic |
 
 ### Infrastructure
 
