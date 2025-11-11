@@ -66,11 +66,14 @@ echo "✓ Created control-keystore.jks"
 echo "✓ Exported control-cert.crt"
 echo ""
 
+echo | openssl s_client -connect mbcp.am.wso2.com:443 -servername mbcp.am.wso2.com 2>/dev/null | openssl x509 -outform PEM > actual-cp-ingress-cert.crt
+
 echo "================================================"
-echo "Creating Client TrustStores (Cross-Trust)"
+echo " Move each component public cert to each other truststore for mutual trust"
 echo "================================================"
 
-# Step 5: Create Gateway's client-truststore.jks (trusts Control Plane)
+# Step 5: Move cp cert to cp clinet-truststore.jks
+# Control Plane needs to trust BOTH Gateway AND itself for internal communication
 keytool -importcert \
  -alias control-plane \
  -file control-cert.crt \
@@ -78,10 +81,7 @@ keytool -importcert \
  -storepass wso2carbon \
  -noprompt
 
-echo "✓ Created gateway-client-truststore.jks (trusts Control Plane)"
-
-# Step 6: Create Control Plane's client-truststore.jks (trusts Gateway AND itself)
-# Control Plane needs to trust BOTH Gateway AND itself for internal communication
+# Step 6: move GW cert to CP client-truststore.jks
 keytool -importcert \
  -alias gateway \
  -file ../gw/gateway-cert.crt \
@@ -89,12 +89,21 @@ keytool -importcert \
  -storepass wso2carbon \
  -noprompt
 
+# Step 7: Move CP cert to GW clinet-truststore.jks
 keytool -importcert \
  -alias control-plane \
- -file control-cert.crt \
+ -file ../cp/control-cert.crt \
  -keystore client-truststore.jks \
  -storepass wso2carbon \
  -noprompt
+
+# Step 7: Move CP ingress contoller public cert to GW clinet-truststore.jks
+keytool -importcert \
+  -alias mbcp-cp-ingress \
+  -file ../cp/actual-cp-ingress-cert.crt \
+  -keystore client-truststore.jks \
+  -storepass wso2carbon \
+  -noprompt
 
 echo "✓ Created control-client-truststore.jks (trusts Gateway AND Control Plane itself)"
 echo ""
