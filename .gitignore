@@ -16,3 +16,4 @@ gateway/wso2am-gw/**
 
 # Don't ignore .gitignore itself
 !.gitignore
+.DS_Store

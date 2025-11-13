@@ -25,11 +25,11 @@ wso2:
         jdbc:
           driver: "com.mysql.cj.jdbc.Driver"
         apim_db:
-          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.co:3306/apim_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.com:3306/apim_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
           username: "apimadmin@airbus-ramindus-db"
           password: "T6pC37Gg"
         shared_db:
-          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.co:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
+          url: "jdbc:mysql://airbus-ramindus-db.mysql.database.azure.com:3306/shared_db?useSSL=false&amp;requireSSL=true&amp;verifyServerCertificate=false&amp;allowPublicKeyRetrieval=true"
           username: "sharedadmin@airbus-ramindus-db"
           password: "T6pC37Gg"
       gateway:
