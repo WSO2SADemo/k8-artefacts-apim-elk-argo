@@ -5,6 +5,8 @@ wso2:
       repository: minurakariyawasam/wso2am-gateway-custom
       digest: "sha256:1597f9961591b213e628a0bd029db283f7cbfa8fdfce233dd885b71a38565687"
       imagePullPolicy: Always
+  ELKAnalytics:
+    enabled: true
   apim:
     configurations:
       userStore:
