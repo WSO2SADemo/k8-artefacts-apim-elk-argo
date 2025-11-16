@@ -1,0 +1,47 @@
+# elk/logstash-pipeline-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logstash-pipeline
+  namespace: elk
+data:
+  logstash.conf: |
+    input {
+        beats {
+            port => 5044
+        }
+    }
+    
+    filter {
+        grok {
+            match => ["message", "%{GREEDYDATA:UNWANTED}\ apimMetrics:%{GREEDYDATA:apimMetrics}\, %{GREEDYDATA:UNWANTED} \:%{GREEDYDATA:properties}"]
+        }
+        json {
+            source => "properties"
+        }
+    }
+    
+    output {
+        if [apimMetrics] == " apim:response" {
+            elasticsearch {
+                # Use HTTPS
+                hosts => ["https://elasticsearch-master.elk.svc.cluster.local:9200"]
+                index => "apim_event_response"
+                
+                # Use the 'elastic' user and the password from an environment variable
+                user => "elastic"
+                password => "${ELASTIC_PASSWORD}"
+                
+                # Trust the auto-generated CA cert (we will mount this)
+                cacert => "/usr/share/logstash/certs/ca.crt"
+            }
+        } else if [apimMetrics] == " apim:faulty" {
+            elasticsearch {
+                hosts => ["https://elasticsearch-master.elk.svc.cluster.local:9200"]
+                index => "apim_event_faulty"
+                user => "elastic"
+                password => "${ELASTIC_PASSWORD}"
+                cacert => "/usr/share/logstash/certs/ca.crt"
+            }
+        }
+    }

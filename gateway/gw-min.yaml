@@ -1,3 +1,4 @@
+# gw-min.yaml
 wso2:
   deployment:
     image:
@@ -5,8 +6,28 @@ wso2:
       repository: minurakariyawasam/wso2am-gateway-custom
       digest: "sha256:1597f9961591b213e628a0bd029db283f7cbfa8fdfce233dd885b71a38565687"
       imagePullPolicy: Always
+  
+  # --- START OF SECTION TO ADD/MODIFY ---
   ELKAnalytics:
     enabled: true
+    filebeat:
+      config:
+        filebeat.yml: |
+          # This part reads the analytics log file
+          filebeat.inputs:
+          - type: log
+            enabled: true
+            paths:
+              - ${WSO2_SERVER_HOME}/repository/logs/apim_metrics.log
+            scan_frequency: 1s
+          
+          # This part (the output) is what we are overriding
+          # to send to Logstash instead of directly to Elasticsearch
+          output.logstash:
+            # This is the service name of the Logstash chart
+            hosts: ["logstash-logstash.elk.svc.cluster.local:5044"]
+  # --- END OF SECTION TO ADD/MODIFY ---
+  
   apim:
     configurations:
       userStore:

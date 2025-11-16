@@ -1,0 +1,49 @@
+# elk/filebeat-daemonset-values.yaml
+daemonset:
+  enabled: true
+
+# --- THIS IS THE FIX ---
+# The filebeatConfig key expects a dictionary where the key is the filename
+# (e.g., filebeat.yml) and the value is a multi-line string (using |).
+filebeatConfig:
+  filebeat.yml: |
+    filebeat.processors:
+      - add_kubernetes_metadata:
+      - drop_event:
+          when:
+            not:
+              equals:
+                kubernetes.namespace: "apim-gw"
+
+    output.elasticsearch:
+      hosts: ["https://elasticsearch-master.elk.svc.cluster.local:9200"]
+      protocol: https
+      username: elastic
+      password: ${ELASTIC_PASSWORD}
+      ssl.certificate_authorities: ["/usr/share/filebeat/certs/ca.crt"]
+# --- END OF FIX ---
+
+# Mount the auto-generated password and set it as an env var
+secretMounts:
+  - name: elastic-credentials
+    secretName: elasticsearch-master-credentials
+    path: /usr/share/filebeat/secrets
+
+extraEnv:
+  - name: ELASTIC_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: elasticsearch-master-credentials
+        key: password
+
+# Mount the auto-generated CA cert
+extraVolumes:
+  - name: elastic-certs
+    secret:
+      secretName: elasticsearch-master-certs
+
+extraVolumeMounts:
+  - name: elastic-certs
+    mountPath: /usr/share/filebeat/certs/ca.crt
+    subPath: ca.crt
+    readOnly: true
