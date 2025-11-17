@@ -116,6 +116,12 @@ echo "================================================"
 kubectl delete secret apim-keystore-secret -n apim-cp --ignore-not-found=true
 kubectl delete secret apim-keystore-secret -n apim-gw --ignore-not-found=true
 
+openssl s_client -connect airbus.am.wso2.com:443 -servername airbus.am.wso2.com \
+  </dev/null 2>/dev/null | openssl x509 -outform PEM > cp-ingress-fake.crt
+
+keytool -importcert -alias cp-ingress -file cp-ingress-fake.crt \
+-keystore ../gw/client-truststore.jks -storepass wso2carbon -noprompt
+
 # Create Gateway secret (keystore + truststore)
 echo "Creating secret in apim-gw namespace..."
 kubectl create secret generic apim-keystore-secret \

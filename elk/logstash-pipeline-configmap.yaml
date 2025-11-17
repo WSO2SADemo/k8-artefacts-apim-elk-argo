@@ -24,23 +24,32 @@ data:
     output {
         if [apimMetrics] == " apim:response" {
             elasticsearch {
-                # Use HTTPS
-                hosts => ["https://elasticsearch-master.elk.svc.cluster.local:9200"]
+                # --- THIS IS THE FIX ---
+                hosts => ["https://elasticsearch-master.elk.svc:9200"]
+                # --- END OF FIX ---
                 index => "apim_event_response"
-                
-                # Use the 'elastic' user and the password from an environment variable
                 user => "elastic"
-                password => "${ELASTIC_PASSWORD}"
-                
-                # Trust the auto-generated CA cert (we will mount this)
+                password => "${password}"
                 cacert => "/usr/share/logstash/certs/ca.crt"
             }
         } else if [apimMetrics] == " apim:faulty" {
             elasticsearch {
-                hosts => ["https://elasticsearch-master.elk.svc.cluster.local:9200"]
+                # --- THIS IS THE FIX ---
+                hosts => ["https://elasticsearch-master.elk.svc:9200"]
+                # --- END OF FIX ---
                 index => "apim_event_faulty"
                 user => "elastic"
-                password => "${ELASTIC_PASSWORD}"
+                password => "${password}"
+                cacert => "/usr/share/logstash/certs/ca.crt"
+            }
+        } else {
+            elasticsearch {
+                # --- THIS IS THE FIX ---
+                hosts => ["https://elasticsearch-master.elk.svc:9200"]
+                # --- END OF FIX ---
+                index => "filebeat-general-%{+yyyy.MM.dd}"
+                user => "elastic"
+                password => "${password}"
                 cacert => "/usr/share/logstash/certs/ca.crt"
             }
         }

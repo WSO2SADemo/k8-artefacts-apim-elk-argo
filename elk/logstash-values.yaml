@@ -1,17 +1,24 @@
 # elk/logstash-values.yaml
 replicas: 1
 
+livenessProbe:
+  enabled: false
+readinessProbe:
+  enabled: false
+# --- END OF BLOCK ---
+
 logstashConfig:
   pipelines.yml: |
     - pipeline.id: main
       path.config: "/usr/share/logstash/pipeline/logstash.conf"
+  logstash.yml: |
+    xpack.monitoring.enabled: false
+    http.host: "0.0.0.0"
 
-# Mount the pipeline ConfigMap (same as before)
 extraVolumes:
   - name: pipeline
     configMap:
       name: logstash-pipeline
-  # Mount the auto-generated CA cert from the ES chart
   - name: elastic-certs
     secret:
       secretName: elasticsearch-master-certs
@@ -21,26 +28,26 @@ extraVolumeMounts:
     mountPath: /usr/share/logstash/pipeline/logstash.conf
     subPath: logstash.conf
     readOnly: true
-  # Mount the CA cert to the path specified in the pipeline
   - name: elastic-certs
     mountPath: /usr/share/logstash/certs/ca.crt
     subPath: ca.crt
     readOnly: true
 
-# Mount the auto-generated password and set it as an env var
 secretMounts:
   - name: elastic-credentials
     secretName: elasticsearch-master-credentials
     path: /usr/share/logstash/secrets
 
-# Define the ELASTIC_PASSWORD env var used in the pipeline
+envFrom:
+- secretRef:
+    name: elasticsearch-master-credentials
+
 logstashJavaOpts: "-Xms1g -Xmx1g"
-extraEnv:
-  - name: ELASTIC_PASSWORD
-    valueFrom:
-      secretKeyRef:
-        name: elasticsearch-master-credentials
-        key: password
+
+# --- ADD THIS BLOCK ---
+monitoring:
+  enabled: false
+# --- END OF BLOCK ---
 
 service:
   type: ClusterIP
