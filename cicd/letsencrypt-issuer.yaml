@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    # This is the production Let's Encrypt server
+    server: https://acme-v02.api.letsencrypt.org/directory
+
+    # Email address used for registration and renewal notices
+    email: "ramindus@wso2.com"  # <-- IMPORTANT: Change this!
+
+    # We need to store the ACME account private key
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+
+    # Use an HTTP-01 challenge solver
+    solvers:
+    - http01:
+        ingress:
+          class: nginx # <-- Must match your ingressClassName

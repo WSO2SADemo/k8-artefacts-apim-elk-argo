@@ -1,0 +1,16 @@
+controller:
+  # Expose Jenkins via a LoadBalancer service
+  service:
+    type: ClusterIP
+  
+  # Set the admin user and password
+  # You can also leave this out and get the generated password from secrets
+  admin:
+    user: "admin"
+    password: "YourSecurePassword123!" # Change this!
+
+persistence:
+  # Enable persistence so your data survives pod restarts
+  enabled: true
+  storageClass: "default" # Uses the default Azure Disk storage class
+  size: "8Gi"

@@ -1,0 +1,24 @@
+# This block enables the Nginx service for your Ingress
+nginx:
+  enabled: true
+  service:
+    type: ClusterIP
+
+# This block fixes the database upgrade error
+postgresql:
+  image:
+    repository: "bitnami/postgresql"
+    tag: "17.6.0-debian-12-r2" 
+databaseUpgradeReady: true
+
+# This is your Artifactory configuration
+artifactory:
+  product: oss
+  masterKey: "bbf5d459d342daf2803417b9f305cbd7bff294e361758610f1cbbb50743f901b"
+  admin:
+    password: "YourSecureArtifactoryPassword!"
+
+# This block configures persistence
+persistence:
+  enabled: true
+  storageClass: "default"

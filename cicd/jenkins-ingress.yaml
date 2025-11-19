@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jenkins-ingress
+  namespace: cicd
+  annotations:
+    # This requests the SSL certificate
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    kubernetes.io/ingress.allow-http: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    # 1. Define the magic domain
+    - "jenkins.135.235.250.243.nip.io"
+    secretName: jenkins-tls-secret
+  
+  rules:
+  # 2. Listen for this specific Hostname
+  - host: "jenkins.135.235.250.243.nip.io"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: jenkins
+            port:
+              number: 8080
