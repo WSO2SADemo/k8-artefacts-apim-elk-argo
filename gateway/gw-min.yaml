@@ -4,8 +4,8 @@ wso2:
     replicas: 1
     image:
       registry: docker.io
-      repository: minurakariyawasam/wso2am-gateway-custom
-      digest: "sha256:1597f9961591b213e628a0bd029db283f7cbfa8fdfce233dd885b71a38565687"
+      repository: chiranthajk/wso2am-universal-gw-mysql:4.6.0
+      digest: "sha256:24a5095e408c12d44a9b52ad8fbbbec6844b5ef84f1f4c7ff63a81db2266c148"
       imagePullPolicy: Always
   
   # --- 1. THIS IS YOUR BLOCK ---

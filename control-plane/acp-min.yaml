@@ -2,8 +2,8 @@ wso2:
   deployment:
     image:
       registry: docker.io
-      repository: minurakariyawasam/wso2am-acp-custom
-      digest: "sha256:73858c6869c8bab380153342bfd73bb5a62bc6f7b15b7e8e0f9e424b3f110cfb"
+      repository: chiranthajk/wso2am-acp-mysql:4.6.0 
+      digest: "sha256:f56b38fad58cd5b52495544f0a9e5c24cadaed9bebb8679884dc6c3855529bb0"
     imagePullPolicy: Always
   apim:
     configurations:

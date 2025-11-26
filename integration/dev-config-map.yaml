@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  # This is the name you will reference in your Deployment/Pod
+  name: ballerina-values
+data:
+  # The key-value pair that holds your URL
+  MOCK_API_BASE_URL: "https://61038a4279ed680017482530.mockapi.io/sample-service/dev"
